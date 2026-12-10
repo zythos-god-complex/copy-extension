@@ -11,11 +11,15 @@ export default async function handler(req, res) {
   }
 
   const limit = Math.min(parseInt(req.query.limit, 10) || 100, 300);
-  const sinceId = req.query.since_id;
+  const sinceId = req.query.since_id; // newest-first poll: only rows newer than this id
+  const beforeId = req.query.before_id; // pagination: only rows older than this id
 
   let url = `${process.env.SUPABASE_URL}/rest/v1/page_captures?select=*&order=id.desc&limit=${limit}`;
   if (sinceId && /^\d+$/.test(String(sinceId))) {
     url += `&id=gt.${sinceId}`;
+  }
+  if (beforeId && /^\d+$/.test(String(beforeId))) {
+    url += `&id=lt.${beforeId}`;
   }
 
   const sb = await fetch(url, {
