@@ -1,132 +1,130 @@
 <!doctype html>
-<html>
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <style>
   :root {
     --bg: #14161b;
     --panel: #1c1f26;
+    --panel2: #232833;
     --line: #2b2f38;
     --fg: #eef0f3;
     --muted: #7d8495;
     --on: #3ddc84;
     --on-dim: #1f6b42;
     --accent: #5b8def;
+    --danger: #ff6b6b;
   }
   * { box-sizing: border-box; }
   html, body { margin: 0; }
   body {
-    width: 180px;
+    width: 244px;
     background: var(--bg);
     color: var(--fg);
     font: 13px/1.4 -apple-system, "SF Pro Text", system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;
   }
-  .wrap {
-    padding: 22px 20px 20px;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 14px;
-  }
+  .wrap { padding: 20px 18px 16px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
 
   /* password gate */
   #gate { display: flex; flex-direction: column; gap: 8px; width: 100%; }
+  #gate label { font-size: 11px; color: var(--muted); }
   #pw {
-    width: 100%;
-    padding: 9px 10px;
-    border-radius: 8px;
-    border: 1px solid var(--line);
-    background: var(--panel);
-    color: var(--fg);
-    font-size: 13px;
-    outline: none;
-    transition: border-color .15s ease;
+    width: 100%; padding: 9px 10px; border-radius: 8px;
+    border: 1px solid var(--line); background: var(--panel); color: var(--fg);
+    font-size: 13px; outline: none; transition: border-color .15s ease;
   }
   #pw:focus { border-color: var(--accent); }
   #pw::placeholder { color: var(--muted); }
-  #unlock {
-    padding: 9px;
-    border-radius: 8px;
-    border: none;
-    background: var(--accent);
-    color: #0b0d12;
-    font-weight: 600;
-    font-size: 13px;
-    cursor: pointer;
-    transition: filter .15s ease;
+  .btn {
+    padding: 9px; border-radius: 8px; border: none; background: var(--accent);
+    color: #0b0d12; font-weight: 600; font-size: 13px; cursor: pointer;
+    transition: filter .15s ease; width: 100%;
   }
-  #unlock:hover { filter: brightness(1.08); }
-  #unlock:active { filter: brightness(0.94); }
-  #gerr {
-    color: #ff6b6b;
-    font-size: 11px;
-    min-height: 13px;
-    text-align: center;
-  }
+  .btn:hover { filter: brightness(1.08); }
+  .btn:active { filter: brightness(0.94); }
+  .btn.ghost { background: var(--panel2); color: var(--fg); box-shadow: inset 0 0 0 1px var(--line); font-weight: 500; }
+  .btn.ghost:hover { box-shadow: inset 0 0 0 1px var(--accent); filter: none; }
+  #gerr { color: var(--danger); font-size: 11px; min-height: 13px; text-align: center; }
 
   /* power button */
   #power {
-    position: relative;
-    width: 76px;
-    height: 76px;
-    border-radius: 50%;
-    border: none;
-    background: var(--panel);
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    box-shadow: inset 0 0 0 1px var(--line);
-    transition: box-shadow .2s ease, background .2s ease;
+    position: relative; width: 72px; height: 72px; border-radius: 50%;
+    border: none; background: var(--panel); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    box-shadow: inset 0 0 0 1px var(--line); transition: box-shadow .2s ease, background .2s ease;
   }
-  #power svg {
-    width: 30px;
-    height: 30px;
-    stroke: var(--muted);
-    stroke-width: 2;
-    fill: none;
-    stroke-linecap: round;
-    stroke-linejoin: round;
-    transition: stroke .2s ease;
-  }
+  #power svg { width: 28px; height: 28px; stroke: var(--muted); stroke-width: 2; fill: none; stroke-linecap: round; stroke-linejoin: round; transition: stroke .2s ease; }
   #power.on {
     background: radial-gradient(circle at 50% 42%, rgba(61,220,132,.16), transparent 70%), var(--panel);
-    box-shadow:
-      inset 0 0 0 1.5px var(--on-dim),
-      0 0 0 6px rgba(61,220,132,.08),
-      0 0 18px rgba(61,220,132,.25);
+    box-shadow: inset 0 0 0 1.5px var(--on-dim), 0 0 0 6px rgba(61,220,132,.08), 0 0 18px rgba(61,220,132,.25);
   }
   #power.on svg { stroke: var(--on); }
   #power:active { transform: scale(0.96); }
-
-  #state {
-    font-size: 11px;
-    font-weight: 600;
-    letter-spacing: .06em;
-    text-transform: uppercase;
-    color: var(--muted);
-    transition: color .2s ease;
-  }
+  #state { font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); transition: color .2s ease; }
   #state.on { color: var(--on); }
+
+  .info { width: 100%; display: flex; flex-direction: column; gap: 3px; }
+  .line { font-size: 11px; color: var(--muted); text-align: center; min-height: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .line b { color: var(--fg); font-weight: 600; }
+  .line.ok b, .line.ok { color: var(--on); }
+  .line.err, .line.err b { color: var(--danger); }
+
+  .row { width: 100%; display: flex; gap: 8px; }
+  .row .btn { flex: 1; }
+
+  .foot { width: 100%; border-top: 1px solid var(--line); padding-top: 10px; display: flex; flex-direction: column; gap: 8px; }
+  #settings { display: none; flex-direction: column; gap: 6px; }
+  #settings.show { display: flex; }
+  #apiBase { width: 100%; padding: 7px 9px; border-radius: 7px; border: 1px solid var(--line); background: var(--panel); color: var(--fg); font-size: 11px; outline: none; }
+  #apiBase:focus { border-color: var(--accent); }
+  .mini { background: none; border: none; color: var(--muted); font-size: 11px; cursor: pointer; padding: 2px; }
+  .mini:hover { color: var(--fg); }
+  .foot .links { display: flex; justify-content: space-between; }
+  .kbd { font-size: 10px; color: var(--muted); text-align: center; }
+  .kbd code { background: var(--panel2); border: 1px solid var(--line); border-radius: 4px; padding: 1px 4px; }
 </style>
 </head>
 <body>
   <div class="wrap">
+    <!-- password gate -->
     <div id="gate" hidden>
-      <input type="password" id="pw" placeholder="Password" autocomplete="off">
-      <button id="unlock">Unlock</button>
-      <div id="gerr"></div>
+      <label for="pw">Password</label>
+      <input type="password" id="pw" placeholder="Enter password" autocomplete="current-password">
+      <button id="unlock" class="btn">Unlock</button>
+      <div id="gerr" role="alert"></div>
     </div>
 
-    <div id="toggleWrap" hidden style="display:flex; flex-direction:column; align-items:center; gap:10px;">
-      <button id="power" aria-label="Toggle capture">
+    <!-- main controls -->
+    <div id="main" hidden style="display:flex; flex-direction:column; align-items:center; gap:12px; width:100%;">
+      <button id="power" aria-label="Toggle automatic capture" title="Toggle automatic capture">
         <svg viewBox="0 0 24 24"><path d="M12 2v8"/><path d="M18.4 6.6a9 9 0 1 1-12.8 0"/></svg>
       </button>
       <span id="state">off</span>
+
+      <div class="info">
+        <div class="line" id="detected">&nbsp;</div>
+        <div class="line" id="last">&nbsp;</div>
+      </div>
+
+      <button id="captureNow" class="btn" aria-label="Capture the current file or page now">Capture this file now</button>
+      <div class="kbd">or press <code id="shortcut">Ctrl+Shift+Y</code></div>
+
+      <div class="foot">
+        <div class="links">
+          <button id="settingsToggle" class="mini" aria-expanded="false">Server settings</button>
+          <button id="lock" class="mini" aria-label="Lock and forget the token">Lock</button>
+        </div>
+        <div id="settings">
+          <label for="apiBase" style="font-size:11px;color:var(--muted);">Server base URL</label>
+          <input id="apiBase" type="url" placeholder="https://your-app.vercel.app" spellcheck="false">
+          <button id="saveApi" class="btn ghost">Save</button>
+        </div>
+      </div>
     </div>
   </div>
 
+  <script src="sites.js"></script>
   <script src="popup.js"></script>
 </body>
 </html>
